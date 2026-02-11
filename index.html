@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light-mode">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Al-Qaed - نظام إدارة المهام والمشاريع الذكي المتقدم</title>
+
+    <!-- روابط الخطوط الفاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Almarai:wght@300;400;700;800&family=El+Messiri:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+
+    <!-- FullCalendar CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-brand-logo-src="assets/logo.png">
+    <!-- Role Notification -->
+    <div class="role-notification" id="roleNotification"></div>
+
+    <!-- Notification Container - نظام الإشعارات الشامل -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Header & Navigation -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <!-- Logo -->
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <img id="headerLogoImg" class="brand-logo-img"
+                            src="file:///C:/Users/Rashad/Downloads/PHOTO-2026-01-13-09-43-53-removebg-preview.png"
+                            alt="Al-Qaed Logo">
+                    </div>
+                    <span class="logo-text">Al-Qaed</span>
+                </a>
+
+                <!-- User Section -->
+                <div class="user-section" id="userSection">
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle" id="themeToggle" title="تبديل الوضع">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+
+                    <!-- Language Toggle -->
+                    <button class="btn btn-outline language-toggle-btn" id="languageToggle" title="تغيير اللغة">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLangText">العربية</span>
+                    </button>
+
+                    <!-- Login Button (Shown when logged out) -->
+                    <button class="btn btn-primary" id="loginBtn" data-i18n="login">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </button>
+
+                    <!-- User Profile (Shown when logged in) -->
+                    <div class="user-profile-dropdown" id="userProfileDropdown" style="display: none;">
+                        <div class="user-info-trigger" id="userTrigger">
+                            <div class="user-avatar" id="headerUserAvatar">A</div>
+                            <div class="user-details-brief">
+                                <span class="user-name-small" id="headerUserName">المستخدم</span>
+                                <span class="user-role-small" id="headerUserRole">مسؤول</span>
+                            </div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-menu" id="userDropdownMenu">
+                            <div class="dropdown-header">
+                                <p class="dropdown-user-name" id="menuUserName">أنس الدرمكي</p>
+                                <p class="dropdown-user-email" id="menuUserEmail">Anas@alqaed.com</p>
+                            </div>
+                            <hr>
+                            <a href="#" class="dropdown-item" id="openProfileBtn" data-i18n="profile">
+                                <i class="fas fa-user-circle"></i>
+                                الملف الشخصي
+                            </a>
+                            <a href="#" class="dropdown-item" id="openSettingsBtn" data-i18n="settings">
+                                <i class="fas fa-cog"></i>
+                                الإعدادات
+                            </a>
+                            <button class="btn btn-admin btn-sm w-100 mt-2" id="adminPanelBtn" style="display: none;"
+                                data-i18n="admin_panel">
+                                <i class="fas fa-users-cog"></i>
+                                لوحة التحكم
+                            </button>
+                            <hr>
+                            <button class="dropdown-item logout-item" id="logoutBtn" data-i18n="logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                تسجيل الخروج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sidebar Trigger -->
+    <div class="sidebar-trigger" id="sidebarTrigger">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Chat Floating Button -->
+    <div class="chat-float-btn" id="chatFloatBtn">
+        <i class="fas fa-comments"></i>
+        <div class="badge" id="chatBadge" style="display: none;">0</div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-title" data-i18n="main_menu">القائمة الرئيسية</h3>
+                <button class="sidebar-close" id="sidebarClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="sidebar-links">
+                <a href="#home" class="sidebar-link active" data-page="home" data-i18n="home">
+                    <i class="fas fa-home"></i>
+                    الصفحة الرئيسية
+                </a>
+                <a href="#pricing" class="sidebar-link" data-page="pricing" data-i18n="pricing">
+                    <i class="fas fa-tags"></i>
+                    الأسعار والباقات
+                </a>
+                <a href="#tasks" class="sidebar-link" data-page="tasks" data-i18n="tasks">
+                    <i class="fas fa-tasks"></i>
+                    صفحة المهام
+                </a>
+                <a href="#projects" class="sidebar-link" data-page="projects" data-i18n="projects">
+                    <i class="fas fa-project-diagram"></i>
+                    صفحة المشاريع
+                </a>
+                <a href="#team" class="sidebar-link" data-page="team" data-i18n="team">
+                    <i class="fas fa-user-friends"></i>
+                    صفحة الفريق
+                </a>
+                <a href="#chat" class="sidebar-link" data-page="chat" data-i18n="chat">
+                    <i class="fas fa-comments"></i>
+                    صفحة الدردشة
+                </a>
+                <a href="#ai" class="sidebar-link" data-page="ai" data-i18n="ai_assistant">
+                    <i class="fas fa-robot"></i>
+                    المساعد الذكي
+                </a>
+                <a href="#files" class="sidebar-link" data-page="files" data-i18n="files">
+                    <i class="fas fa-folder"></i>
+                    صفحة الملفات
+                </a>
+                <a href="#calendar" class="sidebar-link" data-page="calendar" data-i18n="calendar">
+                    <i class="fas fa-calendar-alt"></i>
+                    صفحة التقويم
+                </a>
+                <a href="#reports" class="sidebar-link" data-page="reports" data-i18n="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    صفحة التقارير
+                </a>
+            </div>
+        </aside>
+
+        <!-- Sidebar Backdrop -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Home Page -->
+            <section class="page" id="homePage" style="display: block;">
+                <!-- Hero Section -->
+                <section class="hero">
+                    <div class="container">
+                        <div class="hero-content">
+                            <div class="hero-badge">
+                                <i class="fas fa-crown"></i>
+                                <span data-i18n="hero_badge">أفضل منصة لإدارة المهام في 2026</span>
+                            </div>
+                            <h1 class="hero-title">
+                                إدارة المهام<span class="gradient-text">مهامك</span> بذكاء وكفاءة
+                            </h1>
+                            <p class="hero-subtitle" data-i18n="hero_subtitle">
+                                Al-Qaed هو الحل الشامل المتكامل لإدارة المهام والمشاريع والتعاون بين الفرق.
+                                صمم لوحات المهام، تتبع التقدم، وزِد من إنتاجية فريقك بأكثر من 40%.
+                                نظام ذكي مصمم ليلبي احتياجات الشركات الناشئة والمؤسسات المتوسطةوالصغرى.
+                            </p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary btn-large" id="getStartedBtn" data-i18n="get_started">
+                                    <i class="fas fa-rocket"></i>
+                                    ابدأ مجاناً
+                                </button>
+                                <button class="btn btn-outline btn-large" id="watchDemoBtn" data-i18n="watch_demo">
+                                    <i class="fas fa-play-circle"></i>
+                                    شاهد العرض التوضيحي
+                                </button>
+                                <button class="btn btn-admin" id="premiumBtn" data-i18n="premium_subscribe">
+                                    <i class="fas fa-gem"></i>
+                                    اشترك في النسخة المميزة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Platform Showcase -->
+                <section class="showcase">
+                    <div class="container">
+                        <div class="section-header">
+                            <span class="section-subtitle">منصة القائد</span>
+                            <h2 class="section-title">
+                                <span class="gradient-text">ما هي منصة القائد؟</span>
+                            </h2>
+                            <p class="section-description">
+                                نظام متكامل يجمع بين أحدث التقنيات وأفضل الممارسات لإدارة الأعمال، مصمم خصيصاً لتحويل
+                                تحديات الإدارة إلى فرص نمو ونجاح.
+                            </p>
+                        </div>
+
+                        <div class="platform-features">
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <h3 class="platform-title">منصة متكاملة</h3>
+                                <p class="platform-description">
+                                    منصة القائد توفر حلاً شاملاً لإدارة جميع جوانب عملك في مكان واحد.
+                                    من المهام اليومية إلى المشاريع الاستراتيجية، كل ما تحتاجه لإدارة
+                                    أعمالك بكفاءة واحترافية.
+                                </p>
+                            </div>
+
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fas fa-user-friends"></i>
+                                </div>
+                                <h3 class="platform-title">من نحن</h3>
+                                <p class="platform-description">
+                                    فريق من الخبراء والمطورين المتميزين، نهدف إلى تحويل إدارة الأعمال
+                                    إلى تجربة سلسة وفعالة باستخدام أحدث التقنيات الذكية ونهج مبتكر
+                                    في حل المشكلات.
+                                </p>
+                            </div>
+
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h3 class="platform-title">أهمية المنصة</h3>
+                                <p class="platform-description">
+                                    تزيد الإنتاجية، تقلل التكاليف، تحسن التواصل، وتوفر رؤية شاملة
+                                    لأداء الفريق والمشاريع في الوقت الفعلي. كل ذلك مع الحفاظ على
+                                    أعلى معايير الأمان والخصوصية.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Why Choose Us -->
+                <section class="why-choose">
+                    <div class="container">
+                        <div class="section-header">
+                            <span class="section-subtitle">لماذا تختارنا</span>
+                            <h2 class="section-title">
+                                <span class="gradient-text">مميزات منصتنا الفريدة</span>
+                            </h2>
+                            <p class="section-description">
+                                نقدم لك مجموعة من المميزات القوية التي تجعل عملك أسهل وأكثر كفاءة،
+                                مصممة بعناية لتلبية احتياجاتك وتجاوز توقعاتك.
+                            </p>
+                        </div>
+
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <h3 class="feature-title">سرعة وأداء عالي</h3>
+                                <p class="feature-description">
+                                    منصة سريعة الاستجابة مصممة للتعامل مع أحمال العمل الكبيرة
+                                    دون أي تأخير أو تعطل. واجهة مستخدم سلسة تمكنك من إنجاز
+                                    مهامك في وقت قياسي.
+                                </p>
+                            </div>
+
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3 class="feature-title">أمان متقدم</h3>
+                                <p class="feature-description">
+                                    تشفير كامل للبيانات، صلاحيات دقيقة، ونسخ احتياطي تلقائي
+                                    لحماية معلوماتك دائماً. نظام أمان متعدد الطبقات يحافظ
+                                    على خصوصية بياناتك.
+                                </p>
+                            </div>
+
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                                <h3 class="feature-title">تحديثات مستمرة</h3>
+                                <p class="feature-description">
+                                    نضيف ميزات جديدة ونحسن الأداء باستمرار بناءً على ملاحظات
+                                    مستخدمينا الكرام. نواكب أحدث التقنيات لنضمن لك تجربة
+                                    استخدام فريدة.
+                                </p>
+                            </div>
+
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <h3 class="feature-title">دعم فني 24/7</h3>
+                                <p class="feature-description">
+                                    فريق دعم فني متاح على مدار الساعة لمساعدتك في أي استفسار
+                                    أو مشكلة تواجهك. نضمن لك تجربة استخدام خالية من المشاكل.
+                                </p>
+                            </div>
+
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <h3 class="feature-title">متعدد المنصات</h3>
+                                <p class="feature-description">
+                                    وصول إلى المنصة من أي جهاز، كمبيوتر، جهاز لوحي، أو هاتف ذكي
+                                    مع واجهة متكاملة. عملك بين يديك أينما كنت وفي أي وقت.
+                                </p>
+                            </div>
+
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3 class="feature-title">تقارير ذكية</h3>
+                                <p class="feature-description">
+                                    تقارير وتحليلات مفصلة تساعدك على اتخاذ قرارات ذكية
+                                    بناءً على بيانات دقيقة. رؤى وتحليلات تساعدك في تطوير
+                                    أعمالك.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Tasks Page -->
+            <section class="page tasks-page" id="tasksPage" style="display: none;">
+                <div class="section">
+                    <!-- Task Management Panel for Admins & Managers -->
+                    <div class="task-management-panel" id="taskManagementPanel" style="display: none;">
+                        <div class="task-management-header">
+                            <h2 class="task-management-title">لوحة تحكم المهام المتقدمة</h2>
+                            <div class="task-controls">
+                                <button class="btn btn-primary" id="bulkCompleteBtn">
+                                    <i class="fas fa-check-double"></i>
+                                    إكمال جماعي
+                                </button>
+                                <button class="btn btn-danger" id="bulkDeleteBtn">
+                                    <i class="fas fa-trash"></i>
+                                    حذف جماعي
+                                </button>
+
+                            </div>
+                        </div>
+
+                        <div class="task-bulk-actions">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">اختر المهام</label>
+                                <select class="form-control" id="bulkTaskSelect" multiple style="height: 120px;">
+                                    <!-- Tasks will be populated here -->
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">تنفيذ عملية</label>
+                                <select class="form-control" id="bulkActionSelect">
+                                    <option value="complete">إكمال المهام</option>
+                                    <option value="delete">حذف المهام</option>
+                                    <option value="move">نقل المهام</option>
+                                    <option value="assign">تعيين مسؤول</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; align-items: flex-end;">
+                                <button class="btn btn-success" id="executeBulkAction">
+                                    <i class="fas fa-play"></i>
+                                    تنفيذ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tasks-header">
+                        <div class="tasks-title-section">
+                            <span class="section-subtitle" data-i18n="task_management">إدارة المهام</span>
+                            <h1 class="section-title">
+                                <span class="gradient-text" data-i18n="smart_tasks_board">لوحة المهام الذكية</span>
+                            </h1>
+                            <p class="section-description" data-i18n="task_description">
+                                نظم وادار جميع مهام فريقك في مكان واحد. تتبع التقدم، حدد الأولويات، وارفع من إنتاجية
+                                فريقك.
+                                <span class="live-indicator" id="liveIndicator">تحديث حي</span>
+                            </p>
+                        </div>
+                        <div class="task-actions-header">
+                            <button class="btn btn-primary" id="addNewTaskBtn" style="display: none;"
+                                data-i18n="add_new_task">
+                                <i class="fas fa-plus-circle"></i>
+                                إضافة مهمة جديدة
+                            </button>
+                            <button class="btn btn-outline" id="filterTasksBtn" data-i18n="filter_tasks">
+                                <i class="fas fa-filter"></i>
+                                تصفية المهام
+                            </button>
+                            <button class="btn btn-admin" id="advancedControlsBtn" data-i18n="advanced_control">
+                                <i class="fas fa-sliders-h"></i>
+                                تحكم متقدم
+                            </button>
+                            <div class="tasks-view-toggle" id="tasksViewToggle" aria-label="تبديل عرض المهام">
+                                <button class="view-toggle-btn active" type="button" data-view="kanban"
+                                    aria-pressed="true">
+                                    <i class="fas fa-columns"></i>
+                                    لوحة
+                                </button>
+                                <button class="view-toggle-btn" type="button" data-view="list" aria-pressed="false">
+                                    <i class="fas fa-list"></i>
+                                    قائمة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Filters (Initially Hidden) -->
+                    <div class="filters-container" id="taskFilters" style="display: none;">
+                        <div class="filters-header">
+                            <h3 style="margin: 0;">تصفية المهام</h3>
+                            <button class="btn btn-outline btn-sm" id="clearFiltersBtn">
+                                <i class="fas fa-times"></i>
+                                مسح الفلاتر
+                            </button>
+                        </div>
+                        <div class="filters-grid">
+                            <div class="filter-group">
+                                <label>حالة المهمة</label>
+                                <select class="filter-select" id="filterStatus">
+                                    <option value="all">جميع الحالات</option>
+                                    <option value="pending">قيد الانتظار</option>
+                                    <option value="in-progress">قيد التنفيذ</option>
+                                    <option value="completed">مكتمل</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>الأولوية</label>
+                                <select class="filter-select" id="filterPriority">
+                                    <option value="all">جميع الأولويات</option>
+                                    <option value="high">عالية</option>
+                                    <option value="medium">متوسطة</option>
+                                    <option value="low">منخفضة</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>تاريخ التسليم</label>
+                                <select class="filter-select" id="filterDueDate">
+                                    <option value="all">جميع المواعيد</option>
+                                    <option value="today">اليوم</option>
+                                    <option value="week">هذا الأسبوع</option>
+                                    <option value="month">هذا الشهر</option>
+                                    <option value="overdue">متأخرة</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>المسؤول</label>
+                                <select class="filter-select" id="filterAssignee">
+                                    <option value="all">جميع المسؤولين</option>
+                                    <option value="me">نفسي</option>
+                                    <option value="team1">فريق التطوير</option>
+                                    <option value="team2">فريق التصميم</option>
+                                    <option value="team3">فريق التسويق</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="filter-actions">
+                            <button class="btn btn-primary" id="applyFiltersBtn">
+                                <i class="fas fa-check"></i>
+                                تطبيق الفلاتر
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Task Statistics -->
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                            <div class="stat-value" id="totalTasks">8</div>
+                            <div class="stat-label">إجمالي المهام</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-check-double"></i></div>
+                            <div class="stat-value" id="completedTasks">3</div>
+                            <div class="stat-label">مهام مكتملة</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-spinner"></i></div>
+                            <div class="stat-value" id="inProgressTasks">4</div>
+                            <div class="stat-label">قيد التنفيذ</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                            <div class="stat-value" id="pendingTasks">1</div>
+                            <div class="stat-label">قيد الانتظار</div>
+                        </div>
+                    </div>
+
+                    <!-- Kanban Board -->
+                    <div class="kanban-board" id="kanbanBoard">
+                        <!-- To Do Column -->
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <div class="column-title">
+                                    <i class="fas fa-list-ul"></i>
+                                    قيد الانتظار
+                                </div>
+                                <span class="task-count">1</span>
+                            </div>
+                            <div class="tasks-container">
+                                <!-- Task Cards will be added here dynamically -->
+                            </div>
+                            <button class="add-task-btn" id="addTodoTask" style="display: none;">
+                                <i class="fas fa-plus"></i>
+                                إضافة مهمة
+                            </button>
+                        </div>
+
+                        <!-- In Progress Column -->
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <div class="column-title">
+                                    <i class="fas fa-spinner"></i>
+                                    قيد التنفيذ
+                                </div>
+                                <span class="task-count">4</span>
+                            </div>
+                            <div class="tasks-container">
+                                <!-- Task Cards will be added here dynamically -->
+                            </div>
+                            <button class="add-task-btn" id="addInProgressTask" style="display: none;">
+                                <i class="fas fa-plus"></i>
+                                إضافة مهمة
+                            </button>
+                        </div>
+
+                        <!-- Done Column -->
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <div class="column-title">
+                                    <i class="fas fa-check-circle"></i>
+                                    مكتمل
+                                </div>
+                                <span class="task-count">3</span>
+                            </div>
+                            <div class="tasks-container">
+                                <!-- Task Cards will be added here dynamically -->
+                            </div>
+                            <button class="add-task-btn" id="addDoneTask" style="display: none;">
+                                <i class="fas fa-plus"></i>
+                                إضافة مهمة
+                            </button>
+                        </div>
+                    </div>
+                    <!-- All Tasks List View -->
+                    <div class="tasks-list-view" id="tasksListView" style="display: none;">
+                        <div class="tasks-list-toolbar">
+                            <div class="tasks-search">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="tasksSearchInput"
+                                    placeholder="ابحث عن مهمة أو مسؤول أو كلمة في الوصف...">
+                            </div>
+                            <div class="tasks-list-hint">
+                                <i class="fas fa-info-circle"></i>
+                                <span>انقر على المهمة لعرض التفاصيل. يمكنك إكمال المهام الفرعية مباشرةً.</span>
+                            </div>
+                        </div>
+                        <div class="tasks-list" id="tasksList">
+                            <!-- Tasks will be rendered here dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Page -->
+            <section class="page" id="projectsPage" style="display: none;">
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-subtitle" data-i18n="projects">المشاريع</span>
+                        <h1 class="section-title">
+                            <span class="gradient-text" data-i18n="projects_title">إدارة المشاريع المتقدمة</span>
+                        </h1>
+                        <p class="section-description" data-i18n="projects_description">
+                            قم بإدارة جميع مشاريعك في مكان واحد مع أدوات متقدمة للتخطيط والتتبع والإنجاز.
+                        </p>
+                    </div>
+
+                    <div class="projects-grid" id="projectsGrid">
+                        <div class="project-card create-project" id="createProjectCard">
+                            <div class="project-placeholder">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <h3>إنشاء مشروع جديد</h3>
+                            <p>انقر لإضافة مشروع جديد إلى قائمتك</p>
+                        </div>
+
+                        <!-- Existing projects will be added here dynamically -->
+                    </div>
+
+                    <!-- Project Details Section (Hidden by default) -->
+                    <div id="projectDetailsSection" style="display: none;">
+                        <!-- Project details will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Page -->
+            <section class="page" id="teamPage" style="display: none;">
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-subtitle" data-i18n="team">فريق العمل</span>
+                        <h1 class="section-title">
+                            <span class="gradient-text" data-i18n="team_title">أعضاء المنصة المتميزون</span>
+                        </h1>
+                        <p class="section-description" data-i18n="team_description">
+                            تعرف على فريق العمل والمسؤولين في المنصة، المبدعون الذين يجعلون عملك أكثر سهولة وفعالية.
+                        </p>
+                    </div>
+
+                    <div class="team-grid" id="teamGrid">
+                        <!-- Team members will be added dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Chat Page -->
+            <section class="page team-chat-page" id="chatPage" style="display: none;">
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-subtitle" data-i18n="chat">الدردشة الجماعية</span>
+                        <h1 class="section-title">
+                            <span class="gradient-text" data-i18n="chat_title">غرفة الدردشة التفاعلية</span>
+                        </h1>
+                        <p class="section-description" data-i18n="chat_description">
+                            تواصل مع فريقك في الوقت الفعلي، شارك الأفكار، وناقش المشاريع بسهولة وسرعة.
+                        </p>
+                    </div>
+
+                    <div class="chat-section">
+                        <div class="chat-header">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <i class="fas fa-comments"></i>
+                                <span>غرفة الدردشة الرئيسية</span>
+                            </div>
+                            <div class="chat-users">
+                                <span style="font-size: 0.9rem; opacity: 0.9;">الأعضاء المتصلون:</span>
+                                <div class="chat-user">ر</div>
+                                <div class="chat-user">أ</div>
+                                <div class="chat-user">م</div>
+                                <div class="chat-user">+3</div>
+                            </div>
+                        </div>
+
+                        <div class="chat-container">
+                            <div class="chat-messages-container">
+                                <div class="chat-messages" id="teamChatMessages">
+                                    <!-- Chat messages will be loaded here dynamically -->
+                                </div>
+                                <div class="chat-input-area">
+                                    <form class="chat-input-form" id="teamChatForm">
+                                        <input type="text" class="chat-input" id="teamChatInput"
+                                            placeholder="اكتب رسالتك هنا..." required>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="chat-sidebar">
+                                <div class="chat-sidebar-header">
+                                    <div class="chat-sidebar-title">الأعضاء المتصلون</div>
+                                    <div style="color: var(--success-color); font-size: 0.85rem; font-weight: 600;">
+                                        <i class="fas fa-circle" style="font-size: 0.7rem;"></i> 6 متصل
+                                    </div>
+                                </div>
+                                <div class="chat-users-list" id="chatUsersList">
+                                    <!-- Online users will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Assistant Page -->
+            <section class="page" id="aiPage" style="display: none;">
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-subtitle" data-i18n="ai_assistant">المساعد الذكي</span>
+                        <h1 class="section-title">
+                            <span class="gradient-text" data-i18n="ai_title">مساعد القائد الذكي</span>
+                        </h1>
+                        <p class="section-description" data-i18n="ai_description">
+                            اسأل المساعد الذكي عن أي شيء يتعلق بالمنصة أو عملك. يحلل المساعد طلباتك ويقدم حلولاً ذكية.
+                        </p>
+                    </div>
+
+                    <div class="ai-chat-container">
+                        <div class="ai-chat-header">
+                            <i class="fas fa-robot"></i>
+                            <span>مساعد القائد الذكي</span>
+                        </div>
+
+                        <div class="ai-messages" id="aiChatMessages">
+                            <div class="ai-message ai-message-ai">
+                                <div class="ai-message-content">
+                                    مرحباً! أنا مساعد القائد الذكي. كيف يمكنني مساعدتك اليوم؟
+                                    يمكنني الإجابة على أسئلتك حول المنصة، مساعدتك في إدارة المهام،
+                                    تقديم نصائح لزيادة الإنتاجية، وأكثر من ذلك.
+                                </div>
+                                <div class="ai-message-time">الآن</div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-container">
+                            <form class="chat-input-form" id="aiChatForm">
+                                <input type="text" class="chat-input" id="aiChatInput" placeholder="اكتب سؤالك هنا..."
+                                    required>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Files Page -->
+            <section class="page" id="filesPage" style="display: none;">
+                <div class="section">
+                    <div class="files-header">
+                        <div>
+                            <span class="section-subtitle" data-i18n="files">الملفات</span>
+                            <h1 class="section-title">
+                                <span class="gradient-text" data-i18n="files_title">إدارة الملفات الذكية</span>
+                            </h1>
+                            <p class="section-description" data-i18n="files_description">
+                                قم برفع وتحميل وإدارة جميع ملفاتك في مكان واحد. نظام تنظيم متقدم مع إمكانيات بحث ذكية.
+                            </p>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" id="uploadFileBtn" data-i18n="upload_new_file">
+                                <i class="fas fa-upload"></i>
+                                رفع ملف جديد
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="files-grid" id="filesGrid">
+                        <!-- Files will be added dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar Page -->
+            <section class="page" id="calendarPage" style="display: none;">
+                <div class="section">
+                    <div class="section-header text-center">
+                        <span class="section-subtitle" data-i18n="calendar">التقويم</span>
+                        <h1 class="section-title">
+                            <span class="gradient-text" data-i18n="calendar_title">تقويم المهام المتكامل</span>
+                        </h1>
+                        <p class="section-description mx-auto" data-i18n="calendar_description">
+                            تابع جميع مهامك وأحداثك في تقويم موحد مع إشعارات ذكية وتنبيهات تلقائية.
+                        </p>
+                    </div>
+
+                    <div class="calendar-section">
+                        <div id="calendar"></div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Pricing & Plans Page -->
+            <section class="page pricing-page" id="pricingPage" style="display: none;">
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-subtitle">الأسعار والباقات</span>
+                        <h1 class="section-title">
+                            <span class="gradient-text">باقات مصممة لنمو أعمالك</span>
+                        </h1>
+                        <p class="section-description">
+                            اختر الخطة الأنسب لفريقك. نظام باقات فاخر، واضح، وقابل للتوسع — مع تجربة دفع جاهزة للواجهة
+                            الأمامية.
+                        </p>
+                    </div>
+
+                    <div class="pricing-shell">
+                        <!-- Billing Cycle Toggle -->
+                        <div class="billing-toggle" id="billingToggle" role="group" aria-label="اختر دورة الفوترة">
+                            <button type="button" class="billing-option active" data-cycle="monthly"
+                                aria-pressed="true">
+                                شهري
+                            </button>
+                            <button type="button" class="billing-option" data-cycle="yearly" aria-pressed="false">
+                                سنوي <span class="billing-badge">وفر 20%</span>
+                            </button>
+                        </div>
+
+                        <!-- Plans Grid -->
+                        <div class="plans-grid" id="plansGrid">
+                            <!-- Plans will be rendered by JavaScript -->
+                        </div>
+
+                        <!-- Full Comparison -->
+                        <div class="comparison-card" id="comparisonCard" aria-label="مقارنة الباقات">
+                            <div class="pricing-card" style="padding: 0; overflow: hidden;">
+                                <div class="pricing-card-header" style="padding: 1.4rem 1.6rem;">
+                                    <h3 class="pricing-card-title">
+                                        <i class="fas fa-table"></i>
+                                        مقارنة كاملة بين الباقات
+                                    </h3>
+                                    <span class="pricing-card-subtitle">كل ميزة موضّحة بوضوح — مناسب للفرق
+                                        والمؤسسات</span>
+                                </div>
+                                <div class="comparison-table-wrap">
+                                    <table class="comparison-table" role="table">
+                                        <thead>
+                                            <tr>
+                                                <th class="feature-col">الميزة</th>
+                                                <th id="cmpBasicHead">Basic</th>
+                                                <th id="cmpProHead">Pro</th>
+                                                <th id="cmpEnterpriseHead">Enterprise</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="comparisonTableBody">
+                                            <!-- Filled by JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Details + Checkout -->
+                        <div class="pricing-bottom-grid">
+                            <!-- Plan Details -->
+                            <div class="pricing-card plan-details" id="planDetailsCard">
+                                <div class="pricing-card-header">
+                                    <h3 class="pricing-card-title">
+                                        <i class="fas fa-gem"></i>
+                                        تفاصيل الباقة
+                                    </h3>
+                                    <span class="pricing-card-subtitle" id="selectedPlanTag">اختر باقة للبدء</span>
+                                </div>
+
+                                <div class="plan-details-body" id="planDetailsBody">
+                                    <div class="empty-state">
+                                        <div class="empty-icon"><i class="fas fa-hand-pointer"></i></div>
+                                        <h4>ابدأ باختيار باقة</h4>
+                                        <p>اختر إحدى الباقات بالأعلى لعرض التفاصيل ثم أكمل خطوات الدفع.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Checkout Process -->
+                            <div class="pricing-card checkout" id="checkoutCard">
+                                <div class="pricing-card-header">
+                                    <h3 class="pricing-card-title">
+                                        <i class="fas fa-credit-card"></i>
+                                        الدفع وإتمام الاشتراك
+                                    </h3>
+                                    <span class="pricing-card-subtitle" id="checkoutSubtitle">نظام دفع جاهز للواجهة
+                                        الأمامية</span>
+                                </div>
+
+                                <!-- Steps -->
+                                <div class="checkout-steps" id="checkoutSteps" aria-label="خطوات إتمام الدفع">
+                                    <div class="checkout-step active" data-step="1">
+                                        <span class="step-index">1</span>
+                                        <span class="step-label">اختيار</span>
+                                    </div>
+                                    <div class="checkout-step" data-step="2">
+                                        <span class="step-index">2</span>
+                                        <span class="step-label">الدفع</span>
+                                    </div>
+                                    <div class="checkout-step" data-step="3">
+                                        <span class="step-index">3</span>
+                                        <span class="step-label">مراجعة</span>
+                                    </div>
+                                    <div class="checkout-step" data-step="4">
+                                        <span class="step-index">4</span>
+                                        <span class="step-label">تأكيد</span>
+                                    </div>
+                                </div>
+
+                                <div class="checkout-panels" id="checkoutPanels">
+                                    <!-- Step 1 -->
+                                    <div class="checkout-panel active" data-step="1">
+                                        <div class="checkout-summary" id="checkoutSummary">
+                                            <p class="muted">اختر باقة لعرض ملخص الطلب هنا.</p>
+                                        </div>
+                                        <div class="checkout-actions">
+                                            <button type="button" class="btn btn-primary" id="continueToPaymentBtn"
+                                                disabled>
+                                                متابعة للدفع
+                                                <i class="fas fa-arrow-left"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 2 -->
+                                    <div class="checkout-panel" data-step="2">
+                                        <div class="payment-methods" id="paymentMethods">
+                                            <button type="button" class="payment-method active" data-method="card"
+                                                aria-pressed="true">
+                                                <i class="fas fa-credit-card"></i>
+                                                بطاقة
+                                            </button>
+                                            <button type="button" class="payment-method" data-method="paypal"
+                                                aria-pressed="false">
+                                                <i class="fab fa-paypal"></i>
+                                                PayPal
+                                            </button>
+                                            <button type="button" class="payment-method" data-method="bank"
+                                                aria-pressed="false">
+                                                <i class="fas fa-university"></i>
+                                                تحويل بنكي
+                                            </button>
+                                        </div>
+
+                                        <form id="checkoutForm" class="checkout-form">
+                                            <div class="form-grid">
+                                                <div class="form-group">
+                                                    <label class="form-label">الاسم الكامل</label>
+                                                    <input class="form-control" name="fullName" type="text"
+                                                        placeholder="مثال: أحمد محمد" required>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label">البريد الإلكتروني</label>
+                                                    <input class="form-control" name="email" type="email"
+                                                        placeholder="name@company.com" required>
+                                                </div>
+                                            </div>
+
+                                            <!-- Card Fields -->
+                                            <div class="payment-panel" data-method="card">
+                                                <div class="form-grid">
+                                                    <div class="form-group" style="grid-column: 1 / -1;">
+                                                        <label class="form-label">رقم البطاقة</label>
+                                                        <input class="form-control" name="cardNumber"
+                                                            inputmode="numeric" placeholder="•••• •••• •••• ••••"
+                                                            required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label class="form-label">تاريخ الانتهاء</label>
+                                                        <input class="form-control" name="cardExpiry"
+                                                            placeholder="MM/YY" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label class="form-label">CVV</label>
+                                                        <input class="form-control" name="cardCvv" inputmode="numeric"
+                                                            placeholder="123" required>
+                                                    </div>
+                                                </div>
+                                                <p class="muted small">*هذه حقول واجهة أمامية للتجربة (بدون بوابة دفع
+                                                    فعلية).</p>
+                                            </div>
+
+                                            <!-- PayPal Fields -->
+                                            <div class="payment-panel" data-method="paypal" style="display:none;">
+                                                <div class="info-box">
+                                                    <i class="fab fa-paypal"></i>
+                                                    <div>
+                                                        <strong>PayPal</strong>
+                                                        <p class="muted">سيتم تحويل المستخدم إلى PayPal (placeholder).
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label">رابط الدفع عبر PayPal</label>
+                                                    <input class="form-control" name="paypalLink"
+                                                        placeholder="ضع الرابط هنا لاحقاً" disabled>
+                                                </div>
+                                            </div>
+
+                                            <!-- Bank Transfer Fields -->
+                                            <div class="payment-panel" data-method="bank" style="display:none;">
+                                                <div class="info-box">
+                                                    <i class="fas fa-university"></i>
+                                                    <div>
+                                                        <strong>تحويل بنكي</strong>
+                                                        <p class="muted">اعرض بيانات التحويل واطلب إثبات الدفع
+                                                            (placeholder).</p>
+                                                    </div>
+                                                </div>
+                                                <div class="form-grid">
+                                                    <div class="form-group">
+                                                        <label class="form-label">اسم البنك</label>
+                                                        <input class="form-control" name="bankName"
+                                                            placeholder="Bank Name" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label class="form-label">رقم التحويل</label>
+                                                        <input class="form-control" name="bankRef"
+                                                            placeholder="Reference" required>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="checkout-actions">
+                                                <button type="button" class="btn btn-outline" id="backToPlanBtn">
+                                                    <i class="fas fa-arrow-right"></i>
+                                                    رجوع
+                                                </button>
+                                                <button type="submit" class="btn btn-primary" id="continueToReviewBtn">
+                                                    متابعة للمراجعة
+                                                    <i class="fas fa-arrow-left"></i>
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+
+                                    <!-- Step 3 -->
+                                    <div class="checkout-panel" data-step="3">
+                                        <div class="review-card" id="reviewCard">
+                                            <!-- Filled by JS -->
+                                        </div>
+
+                                        <label class="terms-check">
+                                            <input type="checkbox" id="termsCheckbox" required>
+                                            <span>أوافق على الشروط والأحكام وسياسة الخصوصية</span>
+                                        </label>
+
+                                        <div class="checkout-actions">
+                                            <button type="button" class="btn btn-outline" id="backToPaymentBtn">
+                                                <i class="fas fa-arrow-right"></i>
+                                                رجوع
+                                            </button>
+                                            <button type="button" class="btn btn-success" id="confirmCheckoutBtn">
+                                                تأكيد الاشتراك
+                                                <i class="fas fa-lock"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 4 -->
+                                    <div class="checkout-panel" data-step="4">
+                                        <div class="success-state" id="checkoutSuccessState">
+                                            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                                            <h4>تمت العملية بنجاح</h4>
+                                            <p class="muted">تم تفعيل الباقة على الحساب (محاكاة واجهة أمامية). يمكنك
+                                                الآن العودة للمهام.</p>
+                                            <div class="checkout-actions">
+                                                <button type="button" class="btn btn-primary"
+                                                    id="goToTasksAfterCheckoutBtn">
+                                                    الذهاب إلى صفحة المهام
+                                                    <i class="fas fa-arrow-left"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Page -->
+            <section class="page" id="reportsPage" style="display: none;">
+                <div class="section">
+                    <div class="reports-header">
+                        <div class="reports-title-section">
+                            <span class="section-subtitle" data-i18n="reports">التقارير</span>
+                            <h1 class="section-title">
+                                <span class="gradient-text" data-i18n="reports_title">تقارير الأداء التفصيلية</span>
+                            </h1>
+                            <p class="section-description" data-i18n="reports_description">
+                                احصل على رؤى شاملة حول أداء فريقك ومشاريعك من خلال تقارير ذكية ومفصلة.
+                            </p>
+                        </div>
+                        <div class="reports-filters">
+                            <button class="btn btn-outline" id="dailyReportBtn">
+                                <i class="fas fa-calendar-day"></i>
+                                يومي
+                            </button>
+                            <button class="btn btn-outline" id="weeklyReportBtn">
+                                <i class="fas fa-calendar-week"></i>
+                                أسبوعي
+                            </button>
+                            <button class="btn btn-outline" id="monthlyReportBtn">
+                                <i class="fas fa-calendar-alt"></i>
+                                شهري
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-large premium">
+                            <i class="fas fa-exclamation-triangle stat-icon-top"></i>
+                            <div class="stat-large-value" id="overdueTasks">0</div>
+                            <div class="stat-large-label">المهام المتأخرة</div>
+                            <p class="stat-large-description">تحتاج لتدخل فوري للعودة للمسار الصحيح</p>
+                        </div>
+
+                        <div class="stat-large premium">
+                            <i class="fas fa-chart-pie stat-icon-top"></i>
+                            <div class="stat-large-value" id="completionRate">38%</div>
+                            <div class="stat-large-label">معدل الإنجاز العام</div>
+                            <p class="stat-large-description">نسبة المهام المكتملة من الإجمالي</p>
+                        </div>
+
+                        <div class="stat-large premium">
+                            <i class="fas fa-users-cog stat-icon-top"></i>
+                            <div class="stat-large-value" id="teamProductivity">4.8</div>
+                            <div class="stat-large-label">إنتاجية الفريق</div>
+                            <p class="stat-large-description">المعدل اليومي لإنجاز المهام الجماعية</p>
+                        </div>
+
+                        <div class="stat-large premium">
+                            <i class="fas fa-stopwatch stat-icon-top"></i>
+                            <div class="stat-large-value" id="avgCompletionTime">2.3</div>
+                            <div class="stat-large-label">زمن التنفيذ المتوسط</div>
+                            <p class="stat-large-description">متوسط الأيام المستغرقة لكل مهمة</p>
+                        </div>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>Completion Rate</h3>
+                            <div class="chart-container">
+                                <canvas id="completionChart"></canvas>
+                            </div>
+                            <p>معدل إنجاز المهام الشهري</p>
+                        </div>
+
+                        <div class="report-card">
+                            <h3>Productivity</h3>
+                            <div class="chart-container">
+                                <canvas id="productivityChart"></canvas>
+                            </div>
+                            <p>مستوى الإنتاجية الأسبوعي</p>
+                        </div>
+
+                        <div class="report-card">
+                            <h3>Task Status</h3>
+                            <div class="chart-container">
+                                <canvas id="taskStatusChart"></canvas>
+                            </div>
+                            <p>توزيع حالة المهام</p>
+                        </div>
+
+                        <div class="report-card">
+                            <h3>Team Performance</h3>
+                            <div class="chart-container">
+                                <canvas id="teamPerformanceChart"></canvas>
+                            </div>
+                            <p>أداء أعضاء الفريق</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <div class="admin-title">
+                <i class="fas fa-users-cog"></i>
+                لوحة التحكم المتقدمة
+            </div>
+            <button class="admin-close" id="adminClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="admin-content">
+            <!-- User Management Section -->
+            <div class="admin-section">
+                <h3><i class="fas fa-user"></i> إدارة المستخدمين</h3>
+                <div class="users-list" id="usersList">
+                    <!-- Users will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Role Management Section -->
+            <div class="admin-section">
+                <h3><i class="fas fa-user-shield"></i> إدارة الصلاحيات</h3>
+                <div class="form-group">
+                    <label class="form-label">اختر مستخدم</label>
+                    <select class="form-control" id="selectUser">
+                        <option value="">اختر مستخدم...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">تغيير الصلاحية</label>
+                    <select class="form-control" id="selectRole">
+                        <option value="member">موظف</option>
+                        <option value="manager">مشرف</option>
+                        <option value="admin">مدير</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary btn-block" id="updateRoleBtn">
+                    <i class="fas fa-save"></i>
+                    تحديث الصلاحية
+                </button>
+            </div>
+
+            <!-- System Settings Section -->
+            <div class="admin-section">
+                <h3><i class="fas fa-cogs"></i> إعدادات النظام</h3>
+                <div class="form-group">
+                    <label class="form-label">
+                        <input type="checkbox" id="autoBackup"> النسخ الاحتياطي التلقائي
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <input type="checkbox" id="emailNotifications"> إشعارات البريد الإلكتروني
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <input type="checkbox" id="taskApproval"> الموافقة على المهام
+                    </label>
+                </div>
+                <button class="btn btn-success btn-block" id="saveSettingsBtn">
+                    <i class="fas fa-save"></i>
+                    حفظ الإعدادات
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modals -->
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">مرحباً بك مجدداً</h3>
+                <p class="modal-subtitle">سجل دخولك لمتابعة أعمالك</p>
+                <button class="modal-close" data-modal="loginModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" name="email" class="form-control" placeholder="ادخل البريد الإلكتروني"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="remember">
+                            <span class="checkmark"></span>
+                            تذكرني
+                        </label>
+                        <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-large">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </button>
+                </form>
+
+                <div class="social-login-divider">
+                    <span>أو سجل دخولك عبر</span>
+                </div>
+
+                <div class="social-login-buttons">
+                    <button class="social-btn google" type="button" id="googleLoginBtn">
+                        <img src="https://img.icons8.com/color/48/000000/google-logo.png" alt="Google">
+                        Google
+                    </button>
+                    <button class="social-btn github" type="button" id="githubLoginBtn">
+                        <img src="https://img.icons8.com/ios-filled/50/000000/github.png" alt="GitHub">
+                        GitHub
+                    </button>
+                    <button class="social-btn facebook" type="button" id="facebookLoginBtn">
+                        <img src="https://img.icons8.com/color/48/000000/facebook-new.png" alt="Facebook">
+                        Facebook
+                    </button>
+                </div>
+
+                <div class="text-center mt-4">
+                    <p>ليس لديك حساب؟ <a href="#" id="showRegister" class="accent-link">إنشاء حساب جديد</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">إنشاء حساب جديد</h3>
+                <button class="modal-close" data-modal="registerModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" name="fullname" class="form-control" placeholder="ادخل اسمك الكامل" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" name="email" class="form-control" placeholder="example@email.com" required>
+                    </div>
+                    <!-- تمت إزالة اختيار المسمى الوظيفي لتعزيز الأمان -->
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور</label>
+                        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">تأكيد كلمة المرور</label>
+                        <input type="password" name="confirmPassword" class="form-control" placeholder="••••••••"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                            <input type="checkbox" required style="margin-top: 0.25rem;">
+                            <span>أوافق على <a href="#" style="color: var(--primary-color); font-weight: 700;">الشروط
+                                    والأحكام</a> وسياسة الخصوصية</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i>
+                        إنشاء الحساب
+                    </button>
+                </form>
+                <div class="text-center mt-3">
+                    <p>لديك حساب بالفعل؟ <a href="#" id="showLogin"
+                            style="color: var(--primary-color); font-weight: 700;">تسجيل الدخول</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal-overlay" id="addTaskModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">إضافة مهمة جديدة</h3>
+                <button class="modal-close" data-modal="addTaskModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label class="form-label">عنوان المهمة</label>
+                        <input type="text" name="title" class="form-control" placeholder="أدخل عنوان المهمة" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">وصف المهمة</label>
+                        <textarea name="description" class="form-control" rows="4"
+                            placeholder="أدخل وصف المهمة"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">الأولوية</label>
+                            <select class="form-control" id="taskPriority" name="priority">
+                                <option value="low">منخفضة</option>
+                                <option value="medium" selected>متوسطة</option>
+                                <option value="high">عالية</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">تاريخ التسليم</label>
+                            <input type="date" class="form-control" id="taskDueDate" name="dueDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">تعيين لـ</label>
+                        <select class="form-control" id="taskAssignee" name="assignee">
+                            <option value="me">نفسي</option>
+                            <option value="team1">فريق التطوير</option>
+                            <option value="team2">فريق التصميم</option>
+                            <option value="team3">فريق التسويق</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">عدد الأشخاص المطلوبين</label>
+                            <input type="number" class="form-control" name="requiredPeople" min="1" max="10" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">الوقت المتوقع (بالساعات)</label>
+                            <input type="number" class="form-control" name="estimatedTime" min="1" max="100" value="8">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المرفقات (اختياري)</label>
+                        <input type="file" class="form-control" id="taskAttachment" name="attachment" multiple>
+                        <small style="color: var(--text-light); display: block; margin-top: 0.5rem;">يمكنك رفع أكثر من
+                            ملف (الحد الأقصى 10MB لكل ملف)</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المهام الفرعية (اختياري)</label>
+                        <div id="subtasksContainer">
+                            <div class="form-group">
+                                <input type="text" class="form-control subtask-input" placeholder="أدخل مهمة فرعية">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline" id="addSubtaskBtn">
+                            <i class="fas fa-plus"></i> إضافة مهمة فرعية
+                        </button>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-plus-circle"></i>
+                            إضافة المهمة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div class="modal-overlay" id="editTaskModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">تعديل المهمة</h3>
+                <button class="modal-close" data-modal="editTaskModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editTaskForm">
+                    <input type="hidden" id="editTaskId" name="taskId">
+                    <div class="form-group">
+                        <label class="form-label">عنوان المهمة</label>
+                        <input type="text" class="form-control" id="editTaskTitle" name="title"
+                            placeholder="أدخل عنوان المهمة" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">وصف المهمة</label>
+                        <textarea class="form-control" id="editTaskDescription" name="description" rows="4"
+                            placeholder="أدخل وصف المهمة"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">الأولوية</label>
+                            <select class="form-control" id="editTaskPriority" name="priority">
+                                <option value="low">منخفضة</option>
+                                <option value="medium">متوسطة</option>
+                                <option value="high">عالية</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">تاريخ التسليم</label>
+                            <input type="date" class="form-control" id="editTaskDueDate" name="dueDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">تعيين لـ</label>
+                        <select class="form-control" id="editTaskAssignee" name="assignee">
+                            <option value="me">نفسي</option>
+                            <option value="team1">فريق التطوير</option>
+                            <option value="team2">فريق التصميم</option>
+                            <option value="team3">فريق التسويق</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">إضافة مرفقات جديدة</label>
+                        <input type="file" class="form-control" id="editTaskAttachment" name="attachment" multiple>
+                    </div>
+
+                    <!-- Subtask Management Section -->
+                    <div class="form-group">
+                        <label class="form-label">المهام الفرعية</label>
+                        <div class="subtask-management" id="editSubtasksContainer">
+                            <!-- Subtasks will be loaded here -->
+                        </div>
+                        <div class="subtask-input-group">
+                            <input type="text" class="subtask-input" id="editSubtaskInput"
+                                placeholder="أدخل مهمة فرعية جديدة">
+                            <button type="button" class="btn btn-success" id="editAddSubtaskBtn">
+                                <i class="fas fa-plus"></i> إضافة
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            حفظ التعديلات
+                        </button>
+                        <button type="button" class="btn btn-danger" id="deleteTaskBtn">
+                            <i class="fas fa-trash"></i>
+                            حذف المهمة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">الملف الشخصي</h3>
+                <button class="modal-close" data-modal="profileModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-container">
+                    <div class="profile-sidebar">
+                        <div class="profile-image-section">
+                            <div class="profile-image-wrapper">
+                                <img id="profileAvatarImg" src="https://img.icons8.com/color/96/000000/user.png"
+                                    alt="User Avatar">
+                                <label for="profileImageInput" class="upload-badge">
+                                    <i class="fas fa-camera"></i>
+                                </label>
+                                <input type="file" id="profileImageInput" hidden accept="image/*">
+                            </div>
+                            <h4 id="profileName">أنس الدرمكي</h4>
+                            <p id="profileRole">المدير العام</p>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="profile-stat-item">
+                                <div class="stat-value" id="profileTasksDone">45</div>
+                                <div class="stat-label">مهمة مكتملة</div>
+                            </div>
+                            <div class="profile-stat-item">
+                                <div class="stat-value" id="profileEfficiency">98%</div>
+                                <div class="stat-label">الكفاءة</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-content">
+                        <form id="profileForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">الاسم الكامل</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="editProfileName" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">البريد الإلكتروني</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-envelope"></i>
+                                        <input type="email" id="editProfileEmail" class="form-control" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">المسمى الوظيفي</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-briefcase"></i>
+                                        <input type="text" id="editProfilePosition" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">رقم الهاتف</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-phone"></i>
+                                        <input type="text" id="editProfilePhone" class="form-control"
+                                            placeholder="+968 1234 5678">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">نبذة تعريفية</label>
+                                <textarea id="editProfileBio" class="form-control" rows="3"
+                                    placeholder="أخبرنا المزيد عنك..."></textarea>
+                            </div>
+                            <div class="profile-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    حفظ التغييرات
+                                </button>
+                                <button type="button" class="btn btn-outline" id="changePasswordBtn">
+                                    <i class="fas fa-key"></i>
+                                    تغيير كلمة المرور
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Details Modal -->
+    <div class="modal-overlay" id="taskDetailsModal">
+        <div class="modal task-details-modal">
+            <div class="task-details-content">
+                <div class="task-details-header">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <h3 class="modal-title" id="taskDetailsTitle">تفاصيل المهمة</h3>
+                        <button class="modal-close" data-modal="taskDetailsModal">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="task-details-body">
+                    <div class="task-info-grid" id="taskDetailsInfo">
+                        <!-- Task details will be loaded here -->
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">وصف المهمة</label>
+                        <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--radius-lg);"
+                            id="taskDetailsDescription">
+                            <!-- Task description will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Task Progress Section -->
+                    <div class="task-progress-container">
+                        <div class="progress-header">
+                            <h4 style="margin: 0;">تقدم المهمة</h4>
+                            <div class="progress-percentage" id="taskProgressPercentage">0%</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="taskProgressBar" style="width: 0%"></div>
+                        </div>
+                        <p style="text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+                            <span id="completedSubtasksCount">0</span> من <span id="totalSubtasksCount">0</span> مهمة
+                            فرعية مكتملة
+                        </p>
+                    </div>
+
+                    <!-- Subtasks Details -->
+                    <div class="form-group">
+                        <label class="form-label">المهام الفرعية</label>
+                        <div class="subtask-details-container" id="subtaskDetailsContainer">
+                            <div class="subtask-details-header">
+                                <h5 style="margin: 0;">قائمة المهام الفرعية</h5>
+                                <span style="color: var(--text-secondary); font-size: 0.9rem; font-weight: 600;"
+                                    id="subtasksSummary">0 مهام فرعية</span>
+                            </div>
+                            <div class="subtask-details-list" id="subtaskDetailsList">
+                                <!-- Subtasks will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-attachments" id="taskDetailsAttachments" style="display: none;">
+                        <h4>المرفقات</h4>
+                        <div class="attachments-list" id="taskAttachmentsList">
+                            <!-- Task attachments will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Project Modal -->
+    <div class="modal-overlay" id="createProjectModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">إنشاء مشروع جديد</h3>
+                <button class="modal-close" data-modal="createProjectModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createProjectForm">
+                    <div class="form-group">
+                        <label class="form-label">اسم المشروع</label>
+                        <input type="text" name="projectName" class="form-control" placeholder="أدخل اسم المشروع"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">وصف المشروع</label>
+                        <textarea name="projectDescription" class="form-control" rows="4"
+                            placeholder="أدخل وصف المشروع"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">تاريخ البدء</label>
+                            <input type="date" class="form-control" name="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">تاريخ الانتهاء</label>
+                            <input type="date" class="form-control" name="endDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الميزانية (اختياري)</label>
+                        <input type="number" class="form-control" name="budget" placeholder="أدخل الميزانية المتوقعة">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">فريق المشروع</label>
+                        <select class="form-control" name="projectTeam" multiple style="height: 150px;">
+                            <option value="team1">فريق التطوير</option>
+                            <option value="team2">فريق التصميم</option>
+                            <option value="team3">فريق التسويق</option>
+                            <option value="team4">فريق الجودة</option>
+                            <option value="team5">فريق الدعم</option>
+                        </select>
+                        <small style="color: var(--text-light); display: block; margin-top: 0.5rem;">اضغط Ctrl لاختيار
+                            أكثر من فريق</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ملفات المشروع (اختياري)</label>
+                        <input type="file" class="form-control" name="projectFiles" multiple>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-plus-circle"></i>
+                            إنشاء المشروع
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload File Modal -->
+    <div class="modal-overlay" id="uploadFileModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">رفع ملف جديد</h3>
+                <button class="modal-close" data-modal="uploadFileModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="uploadFileForm">
+                    <div class="form-group">
+                        <label class="form-label">اسم الملف</label>
+                        <input type="text" class="form-control" name="fileName" placeholder="أدخل اسم الملف" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">وصف الملف (اختياري)</label>
+                        <textarea class="form-control" name="fileDescription" rows="3"
+                            placeholder="أدخل وصف للملف"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">اختر الملف</label>
+                        <input type="file" class="form-control" name="file" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الفئة</label>
+                        <select class="form-control" name="category">
+                            <option value="general">عام</option>
+                            <option value="tasks">مهام</option>
+                            <option value="projects">مشاريع</option>
+                            <option value="reports">تقارير</option>
+                            <option value="documents">مستندات</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-upload"></i>
+                            رفع الملف
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">إعدادات النظام</h3>
+                <button class="modal-close" data-modal="settingsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h4 class="settings-title">المظهر والتفضيلات</h4>
+                    <div class="form-group">
+                        <label class="form-label">الواجهة الرئيسية</label>
+                        <select class="form-control" id="defaultPageSetting">
+                            <option value="home">الرئيسية</option>
+                            <option value="tasks">المهام</option>
+                            <option value="projects">المشاريع</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">لغة النظام</label>
+                        <select class="form-control" id="languageSetting">
+                            <option value="ar">العربية</option>
+                            <option value="en">English (قريباً)</option>
+                        </select>
+                    </div>
+                    <hr>
+                    <h4 class="settings-title">الإشعارات</h4>
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            تفعيل إشعارات المتصفح
+                            <input type="checkbox" id="browserNotifications" checked>
+                        </label>
+                    </div>
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            تلقي رسائل البريد الإلكتروني
+                            <input type="checkbox" id="emailNotifications" checked>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary btn-block"
+                        onclick="showNotification('تم حفظ الإعدادات بنجاح', 'success'); closeModal('settingsModal');">
+                        <i class="fas fa-save"></i>
+                        حفظ الإعدادات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer - الفوتر الرئيسي المطور -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Branding & About -->
+                <div class="footer-brand-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <img src="assets/logo.png" alt="Al-Qaed Logo" class="brand-logo-img">
+                        </div>
+                        <span class="logo-text">القائد</span>
+                    </div>
+                    <p class="footer-about">
+                        منصة القائد المتكاملة هي شريكك الاستراتيجي في إدارة المهام والمشاريع. نهدف لتمكين الفرق والشركات
+                        من تحقيق أقصى درجات الإنتاجية من خلال أدوات ذكية وبيئة عمل تعاونية.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link"
+                            title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-link"
+                            title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link"
+                            title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link"
+                            title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links-section">
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-page="home">الرئيسية</a></li>
+                        <li><a href="#tasks" data-page="tasks">إدارة المهام</a></li>
+                        <li><a href="#projects" data-page="projects">المشاريع</a></li>
+                        <li><a href="#pricing" data-page="pricing">الباقات والأسعار</a></li>
+                        <li><a href="#team" data-page="team">فريق العمل</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Support -->
+                <div class="footer-links-section">
+                    <h4 class="footer-title">اتصل بنا والدعم</h4>
+                    <ul class="footer-links contact-details">
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:Al-Qaed@gmail.com">Al-Qaed@gmail.com</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+968123456789">+968 123 456 789</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>سلطنة عمان - مسقط</span>
+                        </li>
+                        <li class="mt-4"><a href="#">مركز المساعدة</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="footer-newsletter">
+                    <h4 class="footer-title">النشرة الإخبارية</h4>
+                    <p>انضم إلى أكثر من 5000 محترف يحصلون على نصائح حصرية لزيادة الإنتاجية أسبوعياً.</p>
+                    <form class="newsletter-form"
+                        onsubmit="event.preventDefault(); showNotification('تم الاشتراك بنجاح في النشرة البريدية!', 'success');">
+                        <input type="email" placeholder="بريدك الإلكتروني" required>
+                        <button type="submit" class="btn btn-primary" title="اشترك الآن">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    جميع الحقوق محفوظة &copy; 2026 <strong>منصة القائد</strong>. صُمم بكل فخر لدعم نمو أعمالكم.
+                </div>
+                <div class="footer-bottom-links">
+                    <span>تحت إشراف منصة القائد</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/ar.js"></script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
